@@ -15,7 +15,8 @@
 #include "dat1.h"                /* Internal dat_ definitions               */
 #include "dat_err.h"             /* DAT__ error code definitions            */
 
-int dat1_cvt_dtype( bad, nval, imp, exp, nbad )
+int dat1_cvt_dtype( int bad, UINT_BIG nval, struct PDD *imp, struct PDD *exp,
+                    int *nbad )
 
 /*+
  * dat1_cvt_dtype - Translate data
@@ -61,12 +62,6 @@ int dat1_cvt_dtype( bad, nval, imp, exp, nbad )
 
  *-
  */
-
-   int bad;
-   UINT_BIG nval;
-   struct PDD *imp;
-   struct PDD *exp;
-   int *nbad;
 
 {
    int sl;
@@ -1244,7 +1239,8 @@ int dat1_cvt_dtype( bad, nval, imp, exp, nbad )
 
 
 int
-dat1_cvt_char(bad, nval, imp, exp, nbad)
+dat1_cvt_char( int bad, UINT_BIG nval, struct PDD *imp, struct PDD *exp,
+               int *nbad )
 
 /*+
  * TRANS_CHAR - Translate data to or from character format
@@ -1271,12 +1267,6 @@ dat1_cvt_char(bad, nval, imp, exp, nbad)
  *        DAT__OK    if successful.
  *        DAT__CONER if any conversion errors have been detected.
  */
-
-   int bad;
-   UINT_BIG nval;
-   struct PDD *imp;
-   struct PDD *exp;
-   int *nbad;
 
 {
    struct PDD src = *imp;

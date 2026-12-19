@@ -104,7 +104,7 @@
       static union I8 bad_vaxd;  /* VAXD bad value                          */
       union I4 ieee_s;           /* IEEE_S number                           */
       union I4 mask;             /* Bit mask for logical values             */
-      union I4 true;             /* TRUE value for logical results          */
+      union I4 trueval;          /* TRUE value for logical results          */
       union I4 vaxf;             /* VAXF number                             */
       union I8 ieee_d;           /* IEEE_D number                           */
       union I8 vaxd;             /* VAXD number                             */
@@ -807,8 +807,8 @@ programming error).",
 /* Create a similar value to represent a TRUE result, this time using the   */
 /* output byte storage order (this gives "nice" values of 0 or 1 for the    */
 /* result).                                                                 */
-                     true.value = 0;
-                     true.byte[ ( exp->order == DAT__MSB ) ? 3 : 0 ] = 0x1;
+                     trueval.value = 0;
+                     trueval.byte[ ( exp->order == DAT__MSB ) ? 3 : 0 ] = 0x1;
 
 /* Loop to process the input array (groups of 4 bytes are assumed), masking */
 /* to select input bit 0 and assigning the appropriate result.              */
@@ -817,7 +817,7 @@ programming error).",
                         for ( i = 0; i < nval; i++ )
                         {
                            out[ i ] = ( in[ i ] & mask.value ) ?
-                                      true.value : 0;
+                                      trueval.value : 0;
                         }
                      }
 
@@ -836,7 +836,7 @@ programming error).",
                            else
                            {
                               out[ i ] = ( in[ i ] & mask.value ) ?
-                                         true.value : 0 ;
+                                         trueval.value : 0 ;
                            }
                         }
                      }
@@ -874,8 +874,8 @@ to unknown format; DTYPE code=^DTYPE (internal programming error).",
 /* least significant byte set to 1, where the bytes are assumed stored in   */
 /* the output data order (this gives "nice" values of 0 or 1 for the        */
 /* result).                                                                 */
-                     true.value = 0;
-                     true.byte[ ( exp->order == DAT__MSB ) ? 3 : 0 ] = 0x1;
+                     trueval.value = 0;
+                     trueval.byte[ ( exp->order == DAT__MSB ) ? 3 : 0 ] = 0x1;
 
 /* Loop to process the input array (groups of 4 bytes are assumed),         */
 /* assigning the appropriate result.                                        */
@@ -883,7 +883,7 @@ to unknown format; DTYPE code=^DTYPE (internal programming error).",
                      {
                         for ( i = 0; i < nval; i++ )
                         {
-                           out[ i ] = in[ i ] ? true.value : 0;
+                           out[ i ] = in[ i ] ? trueval.value : 0;
                         }
                      }
 
@@ -901,7 +901,7 @@ to unknown format; DTYPE code=^DTYPE (internal programming error).",
                            }
                            else
                            {
-                              out[ i ] = in[ i ] ? true.value : 0 ;
+                              out[ i ] = in[ i ] ? trueval.value : 0 ;
                            }
                         }
                      }

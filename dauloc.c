@@ -59,7 +59,7 @@ int dau1_store_flq_malloc( struct LCP * );
 /* functions */
 
 int
-dau_defuse_lcp(pntr)
+dau_defuse_lcp( struct LCP **pntr )
 
 /*+
  * DAU_DEFUSE_LCP - Deactivate LCP
@@ -84,8 +84,6 @@ dau_defuse_lcp(pntr)
  *        PNTR is set to the address of the next control packet in the list.
  RFWS: 25-FEB-1992 - Ensure that HDS is initialised.
  */
-
-struct LCP      **pntr;
 
 {
 struct LCP       *lcp;
